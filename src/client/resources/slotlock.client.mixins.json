@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.udpsendtofailed.slotlock.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"HandledScreenAccessor",
+		"HandledScreenMixin",
+		"ClientPlayerEntityMixin",
+		"ClientPlayerInteractionManagerMixin",
+		"InGameHudMixin",
+		"MinecraftClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "slotlock",
+	"version": "${version}",
+	"name": "SlotLock",
+	"description": "Lock inventory slots to prevent accidental drops, moves, and swaps.",
+	"authors": [
+		"UDPSendToFailed"
+	],
+	"license": "MIT",
+	"icon": "assets/slotlock/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.udpsendtofailed.slotlock.SlotLockClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "slotlock.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
