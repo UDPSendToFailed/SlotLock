@@ -1,26 +1,26 @@
 package com.udpsendtofailed.slotlock.mixin;
 
 import com.udpsendtofailed.slotlock.SlotLockManager;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.hud.InGameHud;
-import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.DeltaTracker;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(InGameHud.class)
+@Mixin(Gui.class)
 public abstract class InGameHudMixin {
 
-    @Inject(method = "renderHotbar", at = @At("TAIL"))
-    private void slotlock$renderHotbarLockIndicators(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
-        MinecraftClient client = MinecraftClient.getInstance();
+    @Inject(method = "extractItemHotbar", at = @At("TAIL"))
+    private void slotlock$renderHotbarLockIndicators(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
+        Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
 
-        int screenWidth = client.getWindow().getScaledWidth();
-        int screenHeight = client.getWindow().getScaledHeight();
+        int screenWidth = context.guiWidth();
+        int screenHeight = context.guiHeight();
         int hotbarX = screenWidth / 2 - 91;
         int hotbarY = screenHeight - 19;
 
@@ -40,7 +40,7 @@ public abstract class InGameHudMixin {
     }
 
     @Unique
-    private static void slotlock$drawPadlock(DrawContext context, int x, int y) {
+    private static void slotlock$drawPadlock(GuiGraphicsExtractor context, int x, int y) {
         int bg = 0x90000000;
         int gold = 0xFFFFD700;
         int body = 0xFFDAA520;
